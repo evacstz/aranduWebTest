@@ -14,7 +14,7 @@
     const ctx = document.getElementById('bairrosChart').getContext('2d');
 
     new Chart(ctx, {
-        type: 'bar',
+        type: 'doughnut',
         data: {
             labels: @json($labels),
             datasets: [{
