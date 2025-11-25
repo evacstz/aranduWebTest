@@ -11,17 +11,14 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
-    // Dados vindos do controller
     const dados = @json($dados);
 
-    // Extrai nomes, totais e percentuais
-    const labels = dados.map(item => item.tipo === 'queimada' ? 'Queimada' : 'Foco de Lixo');
+    const labels = dados.map(item => item.tipo_nome);
     const totais = dados.map(item => item.total);
 
-    // Cores (opcional, se não colocar o Chart.js escolhe)
     const cores = [
-        'rgba(255, 99, 132, 0.7)',   // vermelho
-        'rgba(54, 162, 235, 0.7)'    // azul
+        'rgba(87, 0, 19, 0.7)',   
+        'rgba(235, 54, 54, 0.7)'  
     ];
 
     const ctx = document.getElementById('graficoDenuncias').getContext('2d');
@@ -46,11 +43,8 @@
                 tooltip: {
                     callbacks: {
                         label: function(context) {
-                            // Cálculo do percentual no tooltip
-                            const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                            const percent = ((context.raw / total) * 100).toFixed(1);
-
-                            return `${context.label}: ${percent}% (${context.raw})`;
+                            const index = context.dataIndex;
+                            return `${labels[index]}: ${dados[index].percentual}% (${context.raw})`;
                         }
                     }
                 }
